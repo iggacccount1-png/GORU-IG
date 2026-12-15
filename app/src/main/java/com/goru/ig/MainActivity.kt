@@ -24,7 +24,7 @@ class MainActivity : Activity() {
   val root=LinearLayout(this).apply { orientation=1; setBackgroundColor(Color.rgb(12,17,29)); setPadding(dp(12),dp(10),dp(12),dp(8)) }
   root.addView(TextView(this).apply { text="GORU IG"; textSize=23f; setTextColor(Color.WHITE); typeface=Typeface.DEFAULT_BOLD; setPadding(dp(4),dp(4),dp(4),dp(10)) })
   val bar=LinearLayout(this).apply { orientation=0; gravity=Gravity.CENTER_VERTICAL }
-  address=EditText(this).apply { hint="Enter website or search"; singleLine=true; textSize=14f; setTextColor(Color.WHITE); setHintTextColor(Color.LTGRAY); setPadding(dp(10),0,dp(8),0); setBackgroundColor(Color.rgb(35,45,63)); imeOptions=EditorInfo.IME_ACTION_GO }
+  address=EditText(this).apply { hint="Enter website or search"; setSingleLine(true); textSize=14f; setTextColor(Color.WHITE); setHintTextColor(Color.LTGRAY); setPadding(dp(10),0,dp(8),0); setBackgroundColor(Color.rgb(35,45,63)); imeOptions=EditorInfo.IME_ACTION_GO }
   bar.addView(address,LinearLayout.LayoutParams(0,dp(48),1f)); bar.addView(btn("GO"){ loadAddress() },LinearLayout.LayoutParams(dp(64),dp(48)).apply { leftMargin=dp(6) }); root.addView(bar)
   val nav=LinearLayout(this).apply { orientation=0 }
   nav.addView(btn("BACK"){ if(web.canGoBack()) web.goBack() },LinearLayout.LayoutParams(0,dp(42),1f))
